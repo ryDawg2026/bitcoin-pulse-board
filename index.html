@@ -191,6 +191,8 @@ tr.clk td:last-child{position:relative}
 <div class="banner" id="banner"></div>
 <div class="ctxalert" id="ctxAlert"></div>
 
+<section class="card" id="minStripCard" aria-label="Minute-by-minute pulse strip"></section>
+
 <div class="grid g2" id="grokkyRow">
   <section class="card gk" id="gk1" aria-label="Grokky 1"></section>
   <section class="card gk" id="gk2" aria-label="Grokky 2"></section>
@@ -400,6 +402,8 @@ tr.clk td:last-child{position:relative}
 <script src="grokky.js"></script>
 <script src="indicators.js"></script>
 <script src="callers.js"></script>
+<script src="minstrip.js"></script>
+<script>MinStrip.init({key:'pulseboard.minstrip.v1',final:false,el:'#minStripCard',getCandles:function(){return window.PulseIndicators?PulseIndicators.feed().cb:[]}});</script>
 <script>window.ASK_AI_URL='https://pulse-ask-ai.rydawg2026.workers.dev/ask'; /* the pulse-ask-ai Worker (Workers AI, capped 50 questions/day) — see tools/ask-ai-worker/DEPLOY.md. If it errors or hits its cap the page falls back to built-in answers. Set to '' to turn AI off. */</script>
 <script src="ask.js"></script>
 <script>
