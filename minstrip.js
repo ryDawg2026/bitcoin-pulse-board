@@ -97,7 +97,7 @@ var CSS='.ms{--msu:var(--up,#2fd18b);--msd:var(--dn,#ff5d73);--msa:var(--acc,#ff
 +'.ms-list{display:flex;flex-direction:column;gap:7px}.ms-row{display:grid;grid-template-columns:54px 70px 1fr 96px;gap:10px;align-items:start;padding:9px 11px;border-radius:12px;border:1px solid var(--msl);background:rgba(0,0,0,.14);font-size:14px}.ms-row.pend{opacity:.55}.ms-row.fin{border-color:#ffd35e;background:rgba(255,211,94,.07)}.ms-row .rm{font-weight:700;font-variant-numeric:tabular-nums}.ms-row .rm small{display:block;font-weight:400;color:var(--msm);font-size:11px}'
 +'.ms-pill{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px;text-align:center}.ms-pill.up{background:rgba(47,209,139,.18);color:var(--msu);border:1px solid rgba(47,209,139,.55)}.ms-pill.dn{background:rgba(255,93,115,.18);color:var(--msd);border:1px solid rgba(255,93,115,.55)}.ms-pill.gr{color:var(--msm);border:1px dashed var(--msl)}'
 +'.ms-row .rw{color:#efe2d4;line-height:1.4}.ms-row .rw small{color:var(--msm);display:block;margin-top:3px}.ms-row .rh{text-align:right;font-variant-numeric:tabular-nums}.ms-row .rh b{font-size:15px}.ms-row .rh small{display:block;color:var(--msm);font-size:11px}'
-+'@media(max-width:640px){.ms-cell{min-height:78px;border-radius:9px}.ms-min{font-size:9px}.ms-row{grid-template-columns:44px 58px 1fr;}.ms-row .rh{grid-column:1/-1;text-align:left}.ms-row .rh small{display:inline;margin-left:6px}}'
++'@media(max-width:640px){.ms-strip{gap:2px}.ms-cell{min-height:78px;border-radius:7px;padding:6px 0 5px}.ms-mw{display:none}.ms-min{font-size:10px}.ms-hr{font-size:9.5px!important;letter-spacing:-.4px}.ms-n{font-size:7.5px!important;letter-spacing:-.3px}.ms-collect{font-size:7px;letter-spacing:-.3px}.ms-row{grid-template-columns:44px 58px 1fr;}.ms-row .rh{grid-column:1/-1;text-align:left}.ms-row .rh small{display:inline;margin-left:6px}}'
 +'@media(prefers-reduced-motion:reduce){.ms *,.ms *::after{animation:none!important;transition:none!important}}';
 function cellHr(c){return c.n>=MIN_N?'<b class="ms-hr-v">'+pct(c.h,c.n)+'</b>':'<span class="ms-collect">collecting</span>'}
 function build(){
@@ -108,7 +108,7 @@ function build(){
    +'<div class="ms-detail" aria-live="polite"></div><div class="ms-note"></div>';
   var strip=root.querySelector('.ms-strip');cells=[];
   for(var k=0;k<NC;k++){var b=document.createElement('button');b.type='button';b.className='ms-cell';b.setAttribute('role','listitem');b.setAttribute('data-k',k);
-    b.innerHTML='<i class="ms-min">min '+(k+1)+'</i><span class="ms-arrow">·</span><span class="ms-hr"></span><small class="ms-n"></small><u class="ms-prog"></u>';
+    b.innerHTML='<i class="ms-min"><span class="ms-mw">min </span>'+(k+1)+'</i><span class="ms-arrow">·</span><span class="ms-hr"></span><small class="ms-n"></small><u class="ms-prog"></u>';
     b.addEventListener('click',function(){var kk=+this.getAttribute('data-k');sel=sel===kk?null:kk;lastPaint='';paint()});strip.appendChild(b);cells.push({el:b,sig:''})}
   detailEl=root.querySelector('.ms-detail');trackI=root.querySelector('.ms-track i');clockEl=root.querySelector('.ms-clock');noteEl=root.querySelector('.ms-note')}
 function whyText(c,withAgainst,short){if(!c)return 'Not enough candle data yet to make this call.';
